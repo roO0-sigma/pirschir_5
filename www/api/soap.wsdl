@@ -1,0 +1,285 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="PawnshopAPI"
+             targetNamespace="http://localhost/api/soap_server.php"
+             xmlns:tns="http://localhost/api/soap_server.php"
+             xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+             xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+             xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/"
+             xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+             xmlns="http://schemas.xmlsoap.org/wsdl/">
+
+    <types>
+        <xsd:schema targetNamespace="http://localhost/api/soap_server.php">
+            <xsd:complexType name="User">
+                <xsd:sequence>
+                    <xsd:element name="id" type="xsd:int"/>
+                    <xsd:element name="username" type="xsd:string"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="Item">
+                <xsd:sequence>
+                    <xsd:element name="id" type="xsd:int"/>
+                    <xsd:element name="name" type="xsd:string"/>
+                    <xsd:element name="value" type="xsd:decimal"/>
+                    <xsd:element name="status" type="xsd:string"/>
+                    <xsd:element name="description" type="xsd:string" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="Response">
+                <xsd:sequence>
+                    <xsd:element name="success" type="xsd:boolean"/>
+                    <xsd:element name="id" type="xsd:int" minOccurs="0"/>
+                </xsd:sequence>
+            </xsd:complexType>
+
+            <xsd:complexType name="StringArray">
+                <xsd:complexContent>
+                    <xsd:restriction base="soapenc:Array">
+                        <xsd:attribute ref="soapenc:arrayType" wsdl:arrayType="xsd:string[]"/>
+                    </xsd:restriction>
+                </xsd:complexContent>
+            </xsd:complexType>
+        </xsd:schema>
+    </types>
+
+    <!-- Сообщения для Users -->
+    <message name="GetAllUsersRequest"/>
+    <message name="GetAllUsersResponse">
+        <part name="return" type="tns:StringArray"/>
+    </message>
+
+    <message name="GetUserByIdRequest">
+        <part name="id" type="xsd:int"/>
+    </message>
+    <message name="GetUserByIdResponse">
+        <part name="return" type="tns:User"/>
+    </message>
+
+    <message name="CreateUserRequest">
+        <part name="username" type="xsd:string"/>
+        <part name="password" type="xsd:string"/>
+    </message>
+    <message name="CreateUserResponse">
+        <part name="return" type="tns:Response"/>
+    </message>
+
+    <message name="UpdateUserRequest">
+        <part name="id" type="xsd:int"/>
+        <part name="username" type="xsd:string"/>
+        <part name="password" type="xsd:string" minOccurs="0"/>
+    </message>
+    <message name="UpdateUserResponse">
+        <part name="return" type="tns:Response"/>
+    </message>
+
+    <message name="DeleteUserRequest">
+        <part name="id" type="xsd:int"/>
+    </message>
+    <message name="DeleteUserResponse">
+        <part name="return" type="tns:Response"/>
+    </message>
+
+    <!-- Сообщения для Items -->
+    <message name="GetAllItemsRequest"/>
+    <message name="GetAllItemsResponse">
+        <part name="return" type="tns:StringArray"/>
+    </message>
+
+    <message name="GetItemByIdRequest">
+        <part name="id" type="xsd:int"/>
+    </message>
+    <message name="GetItemByIdResponse">
+        <part name="return" type="tns:Item"/>
+    </message>
+
+    <message name="CreateItemRequest">
+        <part name="name" type="xsd:string"/>
+        <part name="value" type="xsd:decimal"/>
+        <part name="status" type="xsd:string"/>
+        <part name="description" type="xsd:string" minOccurs="0"/>
+    </message>
+    <message name="CreateItemResponse">
+        <part name="return" type="tns:Response"/>
+    </message>
+
+    <message name="UpdateItemRequest">
+        <part name="id" type="xsd:int"/>
+        <part name="name" type="xsd:string" minOccurs="0"/>
+        <part name="value" type="xsd:decimal" minOccurs="0"/>
+        <part name="status" type="xsd:string" minOccurs="0"/>
+        <part name="description" type="xsd:string" minOccurs="0"/>
+    </message>
+    <message name="UpdateItemResponse">
+        <part name="return" type="tns:Response"/>
+    </message>
+
+    <message name="DeleteItemRequest">
+        <part name="id" type="xsd:int"/>
+    </message>
+    <message name="DeleteItemResponse">
+        <part name="return" type="tns:Response"/>
+    </message>
+
+    <!-- Порт-типы -->
+    <portType name="PawnshopPortType">
+        <!-- Методы для Users -->
+        <operation name="getAllUsers">
+            <input message="tns:GetAllUsersRequest"/>
+            <output message="tns:GetAllUsersResponse"/>
+        </operation>
+        <operation name="getUserById">
+            <input message="tns:GetUserByIdRequest"/>
+            <output message="tns:GetUserByIdResponse"/>
+        </operation>
+        <operation name="createUser">
+            <input message="tns:CreateUserRequest"/>
+            <output message="tns:CreateUserResponse"/>
+        </operation>
+        <operation name="updateUser">
+            <input message="tns:UpdateUserRequest"/>
+            <output message="tns:UpdateUserResponse"/>
+        </operation>
+        <operation name="deleteUser">
+            <input message="tns:DeleteUserRequest"/>
+            <output message="tns:DeleteUserResponse"/>
+        </operation>
+
+        <!-- Методы для Items -->
+        <operation name="getAllItems">
+            <input message="tns:GetAllItemsRequest"/>
+            <output message="tns:GetAllItemsResponse"/>
+        </operation>
+        <operation name="getItemById">
+            <input message="tns:GetItemByIdRequest"/>
+            <output message="tns:GetItemByIdResponse"/>
+        </operation>
+        <operation name="createItem">
+            <input message="tns:CreateItemRequest"/>
+            <output message="tns:CreateItemResponse"/>
+        </operation>
+        <operation name="updateItem">
+            <input message="tns:UpdateItemRequest"/>
+            <output message="tns:UpdateItemResponse"/>
+        </operation>
+        <operation name="deleteItem">
+            <input message="tns:DeleteItemRequest"/>
+            <output message="tns:DeleteItemResponse"/>
+        </operation>
+    </portType>
+
+    <!-- Привязка SOAP -->
+    <binding name="PawnshopBinding" type="tns:PawnshopPortType">
+        <soap:binding style="rpc" transport="http://schemas.xmlsoap.org/wsdl/soap/http"/>
+        
+        <!-- Привязка методов Users -->
+        <operation name="getAllUsers">
+            <soap:operation soapAction="getAllUsers"/>
+            <input>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+        <operation name="getUserById">
+            <soap:operation soapAction="getUserById"/>
+            <input>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+        <operation name="createUser">
+            <soap:operation soapAction="createUser"/>
+            <input>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+        <operation name="updateUser">
+            <soap:operation soapAction="updateUser"/>
+            <input>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+        <operation name="deleteUser">
+            <soap:operation soapAction="deleteUser"/>
+            <input>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+
+        <!-- Привязка методов Items -->
+        <operation name="getAllItems">
+            <soap:operation soapAction="getAllItems"/>
+            <input>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+        <operation name="getItemById">
+            <soap:operation soapAction="getItemById"/>
+            <input>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+        <operation name="createItem">
+            <soap:operation soapAction="createItem"/>
+            <input>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+        <operation name="updateItem">
+            <soap:operation soapAction="updateItem"/>
+            <input>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+        
+        <operation name="deleteItem">
+            <soap:operation soapAction="deleteItem"/>
+            <input>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </input>
+            <output>
+                <soap:body use="encoded" namespace="http://localhost/api/soap_server.php" encodingStyle="http://schemas.xmlsoap.org/soap/encoding/"/>
+            </output>
+        </operation>
+    </binding>
+
+    <!-- Сервис -->
+    <service name="PawnshopService">
+        <port name="PawnshopPort" binding="tns:PawnshopBinding">
+            <soap:address location="http://localhost/api/soap_server.php"/>
+        </port>
+    </service>
+</definitions>

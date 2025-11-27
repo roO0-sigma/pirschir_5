@@ -1,0 +1,59 @@
+version: '3.8'
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: pawnshop-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass123
+      MYSQL_DATABASE: pawnshop
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: pawnshop-redis
+    ports:
+      - "6379:6379"
+    restart: unless-stopped
+
+  apache:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pawnshop-apache
+    volumes:
+      - ./www:/var/www/pawnshop
+      - ./apache-conf/000-default.conf:/etc/apache2/sites-available/000-default.conf
+      - ./uploads:/var/www/pawnshop/uploads
+    working_dir: /var/www/pawnshop
+    depends_on:
+      - mysql
+      - redis
+    environment:
+      DB_HOST: mysql
+      DB_NAME: pawnshop
+      DB_USER: root
+      DB_PASS: rootpass123
+      REDIS_HOST: redis
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:alpine
+    container_name: pawnshop-nginx
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf
+      - ./www:/var/www/pawnshop
+      - ./uploads:/var/www/pawnshop/uploads
+    depends_on:
+      - apache
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+  # Redis использует ephemeral storage по умолчанию, что подходит для сессий
