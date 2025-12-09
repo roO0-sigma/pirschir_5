@@ -10,6 +10,14 @@ RUN apt-get update && apt-get install -y libicu-dev && \
     docker-php-ext-configure intl && \
     docker-php-ext-install intl
 
+# Установка GD для работы с изображениями
+RUN apt-get update && apt-get install -y \
+    libfreetype6-dev \
+    libjpeg62-turbo-dev \
+    libpng-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install gd
+
 # Redis
 RUN pecl install redis && \
     docker-php-ext-enable redis
